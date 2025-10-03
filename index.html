@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skyline Sail - Your Journey Begins Here</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #1a73e8;
+            --secondary: #34a853;
+            --accent: #fbbc04;
+            --dark: #202124;
+            --light: #f8f9fa;
+            --gray: #5f6368;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary), #6c8ef5);
+            color: white;
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .logo i {
+            margin-right: 10px;
+            font-size: 28px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 25px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--accent);
+        }
+
+        .auth-buttons button {
+            background: transparent;
+            border: 1px solid white;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 4px;
+            margin-left: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .auth-buttons button:hover {
+            background: white;
+            color: var(--primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1488646953014-85cb44e25828?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 20px;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+
+        .cta-button {
+            background: var(--accent);
+            color: var(--dark);
+            border: none;
+            padding: 12px 30px;
+            font-size: 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Search Section */
+        .search-section {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-top: -50px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .search-section h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: var(--dark);
+        }
+
+        .search-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            margin-bottom: 5px;
+            font-weight: 500;
+            color: var(--gray);
+        }
+
+        .form-group input, .form-group select {
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+
+        .search-button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 12px;
+            font-size: 16px;
+            cursor: pointer;
+            align-self: end;
+            transition: background 0.3s;
+        }
+
+        .search-button:hover {
+            background: #0d5bb9;
+        }
+
+        /* Destinations Section */
+        .section-title {
+            text-align: center;
+            margin: 60px 0 30px;
+            font-size: 32px;
+            color: var(--dark);
+        }
+
+        .destinations {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .destination-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+
+        .destination-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .destination-img {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        .destination-info {
+            padding: 20px;
+        }
+
+        .destination-info h3 {
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        .destination-info p {
+            color: var(--gray);
+            margin-bottom: 15px;
+        }
+
+        .destination-price {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .destination-button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.3s;
+        }
+
+        .destination-button:hover {
+            background: #0d5bb9;
+        }
+
+        /* Packages Section */
+        .packages {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .package-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .package-header {
+            background: var(--primary);
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .package-duration {
+            font-size: 14px;
+            background: var(--accent);
+            color: var(--dark);
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        .package-body {
+            padding: 20px;
+        }
+
+        .package-destination {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        .package-highlights {
+            list-style: none;
+            margin: 15px 0;
+        }
+
+        .package-highlights li {
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+        }
+
+        .package-highlights li i {
+            color: var(--secondary);
+            margin-right: 10px;
+        }
+
+        .package-price {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .package-button {
+            background: var(--secondary);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 16px;
+            transition: background 0.3s;
+        }
+
+        .package-button:hover {
+            background: #2d9246;
+        }
+
+        /* Hotels Section */
+        .hotels {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .hotel-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .hotel-img {
+            height: 180px;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        .hotel-info {
+            padding: 20px;
+        }
+
+        .hotel-rating {
+            color: var(--accent);
+            margin-bottom: 10px;
+        }
+
+        .hotel-name {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        .hotel-location {
+            color: var(--gray);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .hotel-location i {
+            margin-right: 5px;
+        }
+
+        .hotel-price {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .hotel-button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.3s;
+        }
+
+        .hotel-button:hover {
+            background: #0d5bb9;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            margin-bottom: 20px;
+            font-size: 20px;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-column ul li a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-column ul li a:hover {
+            color: var(--accent);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-icons a {
+            color: white;
+            font-size: 20px;
+            transition: color 0.3s;
+        }
+
+        .social-icons a:hover {
+            color: var(--accent);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #444;
+            color: #aaa;
+            font-size: 14px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            nav ul {
+                margin: 20px 0;
+                justify-content: center;
+            }
+
+            nav ul li {
+                margin: 0 10px;
+            }
+
+            .auth-buttons {
+                margin-top: 10px;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .hero p {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-sailboat"></i>
+                    Skyline Sail
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">Destinations</a></li>
+                        <li><a href="#">Packages</a></li>
+                        <li><a href="#">Hotels</a></li>
+                        <li><a href="#">About Us</a></li>
+                    </ul>
+                </nav>
+                <div class="auth-buttons">
+                    <button>Sign In</button>
+                    <button>Sign Up</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Discover the World with Skyline Sail</h1>
+            <p>Experience unforgettable journeys to the most beautiful destinations around the globe. Your dream vacation is just a click away.</p>
+            <button class="cta-button">Explore Destinations</button>
+        </div>
+    </section>
+
+    <!-- Search Section -->
+    <section class="container">
+        <div class="search-section">
+            <h2>Find Your Perfect Getaway</h2>
+            <form class="search-form">
+                <div class="form-group">
+                    <label for="from">From</label>
+                    <input type="text" id="from" value="Mumbai, India" readonly>
+                </div>
+                <div class="form-group">
+                    <label for="to">To</label>
+                    <select id="to">
+                        <option value="">Select Destination</option>
+                        <option value="bali">Bali, Indonesia</option>
+                        <option value="paris">Paris, France</option>
+                        <option value="tokyo">Tokyo, Japan</option>
+                        <option value="dubai">Dubai, UAE</option>
+                        <option value="sydney">Sydney, Australia</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="departure">Departure Date</label>
+                    <input type="date" id="departure">
+                </div>
+                <div class="form-group">
+                    <label for="return">Return Date</label>
+                    <input type="date" id="return">
+                </div>
+                <div class="form-group">
+                    <label for="travelers">Travelers</label>
+                    <select id="travelers">
+                        <option value="1">1 Traveler</option>
+                        <option value="2" selected>2 Travelers</option>
+                        <option value="3">3 Travelers</option>
+                        <option value="4">4 Travelers</option>
+                        <option value="5">5+ Travelers</option>
+                    </select>
+                </div>
+                <button type="submit" class="search-button">Search Flights</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Destinations Section -->
+    <section class="container">
+        <h2 class="section-title">Popular Destinations</h2>
+        <div class="destinations">
+            <div class="destination-card">
+                <img src="https://images.unsplash.com/photo-1537953773345-d172ccf13cf1?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Bali" class="destination-img">
+                <div class="destination-info">
+                    <h3>Bali, Indonesia</h3>
+                    <p>Experience the perfect blend of beautiful beaches, vibrant culture, and lush landscapes.</p>
+                    <div class="destination-price">From ₹42,999</div>
+                    <button class="destination-button">View Details</button>
+                </div>
+            </div>
+            <div class="destination-card">
+                <img src="https://images.unsplash.com/photo-1502602898536-47ad22581b52?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Paris" class="destination-img">
+                <div class="destination-info">
+                    <h3>Paris, France</h3>
+                    <p>The city of love awaits with its iconic landmarks, exquisite cuisine, and rich history.</p>
+                    <div class="destination-price">From ₹68,499</div>
+                    <button class="destination-button">View Details</button>
+                </div>
+            </div>
+            <div class="destination-card">
+                <img src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Tokyo" class="destination-img">
+                <div class="destination-info">
+                    <h3>Tokyo, Japan</h3>
+                    <p>Discover the perfect harmony of traditional culture and cutting-edge technology.</p>
+                    <div class="destination-price">From ₹55,799</div>
+                    <button class="destination-button">View Details</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Packages Section -->
+    <section class="container">
+        <h2 class="section-title">Featured Packages</h2>
+        <div class="packages">
+            <div class="package-card">
+                <div class="package-header">
+                    <h3>European Delight</h3>
+                    <span class="package-duration">9D/8N</span>
+                </div>
+                <div class="package-body">
+                    <div class="package-destination">France • Italy • Spain</div>
+                    <ul class="package-highlights">
+                        <li><i class="fas fa-check"></i> Eiffel Tower visit with skip-the-line access</li>
+                        <li><i class="fas fa-check"></i> Gondola ride in Venice</li>
+                        <li><i class="fas fa-check"></i> Guided tour of Vatican City</li>
+                        <li><i class="fas fa-check"></i> Flamenco show in Barcelona</li>
+                        <li><i class="fas fa-check"></i> 8 nights accommodation in 4-star hotels</li>
+                    </ul>
+                    <div class="package-price">₹1,24,999</div>
+                    <button class="package-button">Book Now</button>
+                </div>
+            </div>
+            <div class="package-card">
+                <div class="package-header">
+                    <h3>Asian Adventure</h3>
+                    <span class="package-duration">10D/9N</span>
+                </div>
+                <div class="package-body">
+                    <div class="package-destination">Thailand • Singapore • Malaysia</div>
+                    <ul class="package-highlights">
+                        <li><i class="fas fa-check"></i> City tour of Bangkok</li>
+                        <li><i class="fas fa-check"></i> Phi Phi Island cruise</li>
+                        <li><i class="fas fa-check"></i> Gardens by the Bay in Singapore</li>
+                        <li><i class="fas fa-check"></i> Petronas Twin Towers visit</li>
+                        <li><i class="fas fa-check"></i> 9 nights accommodation with daily breakfast</li>
+                    </ul>
+                    <div class="package-price">₹89,999</div>
+                    <button class="package-button">Book Now</button>
+                </div>
+            </div>
+            <div class="package-card">
+                <div class="package-header">
+                    <h3>Middle East Explorer</h3>
+                    <span class="package-duration">7D/6N</span>
+                </div>
+                <div class="package-body">
+                    <div class="package-destination">Dubai • Abu Dhabi</div>
+                    <ul class="package-highlights">
+                        <li><i class="fas fa-check"></i> Burj Khalifa entrance to 124th floor</li>
+                        <li><i class="fas fa-check"></i> Desert safari with BBQ dinner</li>
+                        <li><i class="fas fa-check"></i> Sheikh Zayed Mosque tour</li>
+                        <li><i class="fas fa-check"></i> Ferrari World experience</li>
+                        <li><i class="fas fa-check"></i> 6 nights in luxury hotels</li>
+                    </ul>
+                    <div class="package-price">₹74,499</div>
+                    <button class="package-button">Book Now</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hotels Section -->
+    <section class="container">
+        <h2 class="section-title">Recommended Hotels</h2>
+        <div class="hotels">
+            <div class="hotel-card">
+                <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="The Ritz-Carlton" class="hotel-img">
+                <div class="hotel-info">
+                    <div class="hotel-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h3 class="hotel-name">The Ritz-Carlton, Bali</h3>
+                    <div class="hotel-location">
+                        <i class="fas fa-map-marker-alt"></i> Bali, Indonesia
+                    </div>
+                    <div class="hotel-price">₹12,499/night</div>
+                    <button class="hotel-button">Book Now</button>
+                </div>
+            </div>
+            <div class="hotel-card">
+                <img src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Hotel Plaza Athénée" class="hotel-img">
+                <div class="hotel-info">
+                    <div class="hotel-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <h3 class="hotel-name">Hotel Plaza Athénée</h3>
+                    <div class="hotel-location">
+                        <i class="fas fa-map-marker-alt"></i> Paris, France
+                    </div>
+                    <div class="hotel-price">₹18,999/night</div>
+                    <button class="hotel-button">Book Now</button>
+                </div>
+            </div>
+            <div class="hotel-card">
+                <img src="https://images.unsplash.com/photo-1584132967334-10e028bd69f7?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Park Hyatt Tokyo" class="hotel-img">
+                <div class="hotel-info">
+                    <div class="hotel-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h3 class="hotel-name">Park Hyatt Tokyo</h3>
+                    <div class="hotel-location">
+                        <i class="fas fa-map-marker-alt"></i> Tokyo, Japan
+                    </div>
+                    <div class="hotel-price">₹15,799/night</div>
+                    <button class="hotel-button">Book Now</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Skyline Sail</h3>
+                    <p>Your trusted travel partner for unforgettable journeys around the world. We make dream vacations a reality.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">Destinations</a></li>
+                        <li><a href="#">Packages</a></li>
+                        <li><a href="#">Hotels</a></li>
+                        <li><a href="#">About Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Travel Street, Mumbai, India</li>
+                        <li><i class="fas fa-phone"></i> +91 98765 43210</li>
+                        <li><i class="fas fa-envelope"></i> info@skylinesail.com</li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Newsletter</h3>
+                    <p>Subscribe to our newsletter for the latest travel deals and updates.</p>
+                    <form>
+                        <input type="email" placeholder="Your email address" style="padding: 10px; width: 100%; margin: 10px 0; border-radius: 4px; border: none;">
+                        <button type="submit" style="background: var(--accent); color: var(--dark); border: none; padding: 10px 15px; border-radius: 4px; cursor: pointer; width: 100%;">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Skyline Sail Travel Agency. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Set minimum date for departure to today
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('departure').min = today;
+       
+        // Update return date min based on departure date
+        document.getElementById('departure').addEventListener('change', function() {
+            document.getElementById('return').min = this.value;
+        });
+       
+        // Simple form submission handler
+        document.querySelector('.search-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const to = document.getElementById('to').value;
+            const departure = document.getElementById('departure').value;
+           
+            if(to && departure) {
+                alert(`Searching for flights from Mumbai to ${to} on ${departure}`);
+            } else {
+                alert('Please fill in all required fields');
+            }
+        });
+       
+        // Add click handlers for buttons
+        document.querySelectorAll('.destination-button, .package-button, .hotel-button').forEach(button => {
+            button.addEventListener('click', function() {
+                alert('Booking functionality would be implemented here!');
+            });
+        });
+       
+        // Sign up button handler
+        document.querySelectorAll('.auth-buttons button')[1].addEventListener('click', function() {
+            alert('Sign up form would appear here!');
+        });
+    </script>
+</body>
+</html>
